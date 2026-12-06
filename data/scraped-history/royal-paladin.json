@@ -1170,10 +1170,16 @@
   },
   {
     "date": "2026-12-05",
-    "level": 1200,
-    "experience": 28664324283,
-    "scrapedAt": "2026-12-06T10:05:20.537Z",
-    "source": "highscores",
-    "snapshotAt": "2026-12-06T09:42:34.000Z"
+    "level": 1199,
+    "experience": 28612945245,
+    "scrapedAt": "2026-12-06T10:31:11.085Z",
+    "source": "guildstats",
+    "substituiu": {
+      "level": 1200,
+      "experience": 28664324283,
+      "source": "highscores",
+      "scrapedAt": "2026-12-06T10:05:20.537Z",
+      "snapshotAt": "2026-12-06T09:42:34.000Z"
+    }
   }
 ]
