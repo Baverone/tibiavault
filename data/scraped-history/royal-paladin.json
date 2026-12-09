@@ -1203,5 +1203,12 @@
     "scrapedAt": "2026-12-08T10:05:18.158Z",
     "source": "highscores",
     "snapshotAt": "2026-12-08T09:42:34.000Z"
+  },
+  {
+    "date": "2026-12-08",
+    "level": 1200,
+    "experience": 28715941573,
+    "source": "guildstats",
+    "scrapedAt": "2026-12-09T10:31:06.045Z"
   }
 ]
