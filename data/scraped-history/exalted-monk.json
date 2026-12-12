@@ -1092,5 +1092,26 @@
     "experience": 4184465316,
     "source": "guildstats",
     "scrapedAt": "2026-12-09T10:31:06.045Z"
+  },
+  {
+    "date": "2026-12-09",
+    "level": 632,
+    "experience": 4184465316,
+    "source": "guildstats",
+    "scrapedAt": "2026-12-12T10:31:28.560Z"
+  },
+  {
+    "date": "2026-12-10",
+    "level": 632,
+    "experience": 4184465316,
+    "source": "guildstats",
+    "scrapedAt": "2026-12-12T10:31:28.560Z"
+  },
+  {
+    "date": "2026-12-11",
+    "level": 634,
+    "experience": 4220761731,
+    "source": "guildstats",
+    "scrapedAt": "2026-12-12T10:31:28.560Z"
   }
 ]
