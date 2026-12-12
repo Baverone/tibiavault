@@ -1226,5 +1226,13 @@
     "scrapedAt": "2026-12-11T10:05:02.580Z",
     "source": "highscores",
     "snapshotAt": "2026-12-11T09:40:32.000Z"
+  },
+  {
+    "date": "2026-12-11",
+    "level": 1201,
+    "experience": 28784178147,
+    "scrapedAt": "2026-12-12T10:05:26.471Z",
+    "source": "highscores",
+    "snapshotAt": "2026-12-12T09:43:33.000Z"
   }
 ]
