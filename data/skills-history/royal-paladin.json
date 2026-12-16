@@ -1,0 +1,16 @@
+[
+  {
+    "timestamp": 1797442139705,
+    "loyaltyBonusPercent": 50,
+    "skills": {
+      "magic": {
+        "level": 41,
+        "percentMissing": 78
+      },
+      "distance": {
+        "level": 138,
+        "percentMissing": 84
+      }
+    }
+  }
+]
