@@ -1257,5 +1257,13 @@
     "experience": 28979596081,
     "source": "guildstats",
     "scrapedAt": "2026-12-15T10:31:15.621Z"
+  },
+  {
+    "date": "2026-12-15",
+    "level": 1204,
+    "experience": 28979596081,
+    "scrapedAt": "2026-12-16T10:05:31.285Z",
+    "source": "highscores",
+    "snapshotAt": "2026-12-16T09:40:31.000Z"
   }
 ]
