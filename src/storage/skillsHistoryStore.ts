@@ -11,6 +11,7 @@
 import type { CharacterId } from '../domain/types.ts';
 import { sanitizeEvents, sanitizeReadings, type SkillEvent, type SkillReading } from '../domain/skillsHistory.ts';
 import { getFile, updateFile } from './githubContents.ts';
+import { mergeReadings } from './pendingReadings.ts';
 
 // 22/11/2026: o acesso ao GitHub passou para `githubContents.ts` (o Bosstiary
 // usa-o também). Ficam aqui reexportadas as duas funções que já se importavam
@@ -30,17 +31,21 @@ export async function loadReadings(id: CharacterId, token: string | null, fetchF
   return sanitizeReadings((await getFile(`${DIR}/${id}.json`, token, fetchFn)).data);
 }
 
-/** Grava uma leitura e devolve o histórico todo, já com ela. */
-export async function appendReading(
+/**
+ * Grava as leituras num commit só e devolve o histórico todo, já com elas. Uma
+ * que já lá esteja não se repete: a resposta de uma gravação pode perder-se no
+ * caminho, e a leitura volta a ser enviada.
+ */
+export async function appendReadings(
   id: CharacterId,
-  reading: SkillReading,
+  readings: SkillReading[],
   token: string,
   fetchFn: Fetch = fetch
 ): Promise<SkillReading[]> {
   const saved = await updateFile(
     `${DIR}/${id}.json`,
-    (current) => [...sanitizeReadings(current), reading],
-    `chore: leitura de skills ${id} ${dateText(reading.timestamp)}`,
+    (current) => mergeReadings(sanitizeReadings(current), readings),
+    `chore: leitura de skills ${id} ${readings.map((r) => dateText(r.timestamp)).join(', ')}`,
     token,
     fetchFn
   );

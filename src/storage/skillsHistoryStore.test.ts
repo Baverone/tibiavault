@@ -3,7 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  appendReading,
+  appendReadings,
   changeEvents,
   decodeUtf8Base64,
   encodeUtf8Base64,
@@ -57,7 +57,7 @@ test('sem ficheiro ainda (404) o histórico está vazio', async () => {
 
 test('gravar junta a leitura ao que lá está, com o sha e a chave', async () => {
   const { fetchFn, calls } = fakeGithub([ficheiro([leitura(1, 80)]), new Response('{}', { status: 200 })]);
-  const tudo = await appendReading('exalted-monk', leitura(2, 81), 'chave', fetchFn);
+  const tudo = await appendReadings('exalted-monk', [leitura(2, 81)], 'chave', fetchFn);
   assert.deepEqual(tudo.map((r) => r.timestamp), [1, 2]);
   const put = calls[1];
   assert.equal(put.method, 'PUT');
@@ -69,7 +69,7 @@ test('gravar junta a leitura ao que lá está, com o sha e a chave', async () =>
 
 test('primeira leitura: grava sem sha', async () => {
   const { fetchFn, calls } = fakeGithub([new Response('', { status: 404 }), new Response('{}', { status: 201 })]);
-  await appendReading('royal-paladin', leitura(5, 90), 'chave', fetchFn);
+  await appendReadings('royal-paladin', [leitura(5, 90)], 'chave', fetchFn);
   assert.equal(calls[1].body!.sha, undefined);
 });
 
@@ -80,21 +80,21 @@ test('outro aparelho gravou ao mesmo tempo (409): lê outra vez e não perde a d
     ficheiro([leitura(1, 80), leitura(2, 81)], 'sha2'),
     new Response('{}', { status: 200 }),
   ]);
-  const tudo = await appendReading('exalted-monk', leitura(3, 82), 'chave', fetchFn);
+  const tudo = await appendReadings('exalted-monk', [leitura(3, 82)], 'chave', fetchFn);
   assert.deepEqual(tudo.map((r) => r.timestamp), [1, 2, 3]);
   assert.equal(calls[3].body!.sha, 'sha2');
 });
 
 test('chave recusada: diz que é a chave', async () => {
   const { fetchFn } = fakeGithub([ficheiro([]), new Response('{}', { status: 403 })]);
-  await assert.rejects(appendReading('exalted-monk', leitura(1, 80), 'má', fetchFn), /chave do GitHub/);
+  await assert.rejects(appendReadings('exalted-monk', [leitura(1, 80)], 'má', fetchFn), /chave do GitHub/);
 });
 
 test('sem rede: diz que não gravou', async () => {
   const fetchFn = (async () => {
     throw new TypeError('Failed to fetch');
   }) as typeof fetch;
-  await assert.rejects(appendReading('exalted-monk', leitura(1, 80), 'chave', fetchFn), /sem ligação/);
+  await assert.rejects(appendReadings('exalted-monk', [leitura(1, 80)], 'chave', fetchFn), /sem ligação/);
 });
 
 test('eventos: juntar e tirar mexe só no que se pediu', async () => {
@@ -104,4 +104,10 @@ test('eventos: juntar e tirar mexe só no que se pediu', async () => {
   assert.deepEqual(await changeEvents({ add: b }, 'chave', fetchFn), [a, b]);
   const tirar = fakeGithub([ficheiro([a, b]), new Response('{}', { status: 200 })]);
   assert.deepEqual(await changeEvents({ remove: 'a' }, 'chave', tirar.fetchFn), [b]);
+});
+
+test('uma leitura que já lá está não se grava duas vezes', async () => {
+  const { fetchFn } = fakeGithub([ficheiro([leitura(1, 80)]), new Response('{}', { status: 200 })]);
+  const tudo = await appendReadings('exalted-monk', [leitura(1, 80), leitura(2, 81)], 'chave', fetchFn);
+  assert.deepEqual(tudo.map((r) => r.timestamp), [1, 2]);
 });

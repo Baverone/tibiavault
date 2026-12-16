@@ -26,7 +26,7 @@ export function SaveReadingBar({ config, skills, history }: SaveReadingBarProps)
         <button
           type="button"
           className="btn"
-          disabled={!reading || !history.hasToken || saveStatus.kind === 'saving'}
+          disabled={!reading || saveStatus.kind === 'saving'}
           onClick={() => {
             const now = readingFromConfig(config, skills, Date.now());
             if (now) void history.saveReading(now);
@@ -36,9 +36,25 @@ export function SaveReadingBar({ config, skills, history }: SaveReadingBarProps)
         </button>{' '}
         {!reading && <span className="nota">Escreve o nível e a % de pelo menos um skill para gravar.</span>}
         {saveStatus.kind === 'saved' && (
-          <span className="nota">Gravada às {timeFormatter.format(saveStatus.at)} — já aparece na Evolução dos skills.</span>
+          <span className="nota">Gravada no GitHub às {timeFormatter.format(saveStatus.at)} — já aparece na Evolução dos skills.</span>
         )}
       </p>
+      {history.pendingCount > 0 && saveStatus.kind !== 'saving' && (
+        <p className="nota" role="status">
+          <b>
+            {history.pendingCount === 1
+              ? '1 leitura guardada só neste aparelho'
+              : `${history.pendingCount} leituras guardadas só neste aparelho`}
+          </b>
+          {saveStatus.kind === 'local' && ` (${saveStatus.message})`}. Já conta na Evolução dos skills e vai para o GitHub
+          quando a chave servir.{' '}
+          {history.hasToken && (
+            <button type="button" className="btn sm" onClick={history.reload}>
+              Enviar agora
+            </button>
+          )}
+        </p>
+      )}
       {saveStatus.kind === 'error' && <p className="field-error">Não gravou: {saveStatus.message}.</p>}
       <GithubTokenField hasToken={history.hasToken} setToken={history.setToken} />
     </div>

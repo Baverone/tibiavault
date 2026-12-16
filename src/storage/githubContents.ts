@@ -40,6 +40,34 @@ export interface FileState {
   data: unknown;
 }
 
+/** O que se diz quando o GitHub responde 401: a chave já não existe para ele. */
+export const KEY_REFUSED = 'o GitHub já não aceita a chave deste aparelho — cola uma nova';
+
+export type TokenCheck = 'ok' | 'refused' | 'unknown';
+
+/**
+ * Pergunta ao GitHub se a chave ainda vale (16/12/2026). O `/rate_limit` não
+ * gasta pedidos e dá 401 a uma chave apagada, trocada ou mal colada. Não diz se
+ * ela pode escrever: isso só se sabe ao gravar.
+ */
+export async function checkToken(token: string, fetchFn: Fetch = fetch): Promise<TokenCheck> {
+  try {
+    const response = await fetchFn('https://api.github.com/rate_limit', {
+      headers: headers(token),
+      cache: 'no-store',
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    });
+    if (response.status === 401) return 'refused';
+    return response.ok ? 'ok' : 'unknown';
+  } catch {
+    return 'unknown';
+  }
+}
+
+/**
+ * O repositório é público: com a chave recusada (401) lê-se outra vez sem ela.
+ * Até 16/12/2026 uma chave morta escondia as leituras que lá estavam.
+ */
 export async function getFile(path: string, token: string | null, fetchFn: Fetch = fetch): Promise<FileState> {
   let response: Response;
   try {
@@ -52,7 +80,7 @@ export async function getFile(path: string, token: string | null, fetchFn: Fetch
     throw new Error('sem ligação ao GitHub — rede em baixo ou demorou demasiado');
   }
   if (response.status === 404) return { sha: null, data: null };
-  if (response.status === 401) throw new Error('a chave do GitHub foi recusada — confirma-a ou tira-a');
+  if (response.status === 401 && token) return getFile(path, null, fetchFn);
   if (response.status === 403) throw new Error('o GitHub recusou o pedido (limite de pedidos ou chave sem acesso)');
   if (!response.ok) throw new Error(`o GitHub respondeu ${response.status}`);
   const body = (await response.json()) as { sha?: unknown; content?: unknown };
@@ -110,8 +138,9 @@ export async function updateFile<T>(
     const response = await putFile(path, next, sha, message, token, fetchFn);
     if (response.ok) return next;
     if ((response.status === 409 || response.status === 422) && attempt === 0) continue;
-    if (response.status === 401 || response.status === 403 || response.status === 404) {
-      throw new Error('a chave do GitHub foi recusada — tem de ter acesso de escrita ao tibiavault (Contents: read and write)');
+    if (response.status === 401) throw new Error(KEY_REFUSED);
+    if (response.status === 403 || response.status === 404) {
+      throw new Error('a chave do GitHub não deixa gravar — tem de ter acesso de escrita ao tibiavault (Contents: read and write)');
     }
     throw new Error(`o GitHub respondeu ${response.status} — não foi gravado`);
   }

@@ -70,6 +70,13 @@ dentro e fora dos eventos. Desenho:
   *fine-grained* do André (só o `Baverone/tibiavault`, **Contents: Read and
   write**), colada uma vez em cada aparelho e guardada só no `localStorage`
   (`tibiavault:github-token`). Nunca vai para o repositório.
+- **A chave pode morrer** (regenerada ou apagada no GitHub: deixa de servir em
+  todos os aparelhos). Desde 16/12/2026 o campo da chave pergunta ao GitHub se
+  ela vale, ao abrir a página e antes de a guardar (`checkToken`); com a chave
+  recusada, o histórico lê-se sem ela (o repositório é público); e cada leitura
+  fica primeiro no aparelho (`tibiavault:skills-pendentes:<personagem>:<hora>`,
+  `storage/pendingReadings.ts`) e só sai de lá quando o GitHub a confirma.
+  Antes, a leitura perdia-se e o histórico aparecia vazio.
 - **Lê-se pela API** (`api.github.com`), não pelo `raw.githubusercontent.com`:
   o raw guarda cache e a leitura acabada de gravar «desaparecia».
 - A tarefa `tibia-push` nunca escreve nesta pasta, e o `git pull --rebase
