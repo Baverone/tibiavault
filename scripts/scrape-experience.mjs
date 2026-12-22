@@ -18,6 +18,7 @@
 // Corre no PC pela tarefa tibia-xp do ai-pc, e no GitHub Actions como rede de
 // segurança. Ver .github/workflows/scrape-experience.yml.
 import { syncFromChromeTask } from './lib/chromeReading.mjs';
+import { recolherMortes } from './lib/mortes.mjs';
 import { runCollection, syncFromHighscores } from './lib/tibiaDataHighscores.mjs';
 import { CHARACTERS, DATA_DIR } from './lib/trackedPlayers.mjs';
 
@@ -27,3 +28,15 @@ await runCollection({
   syncers: { tibiadata: syncFromHighscores, chrome: syncFromChromeTask },
   force: process.env.FORCE_SCRAPE === 'true',
 });
+
+// 22/12/2026: as mortes, para o Resumo mensal e anual (lib/mortes.mjs). À parte
+// e sem pintar a recolha de vermelho: a ficha mostra 30 dias, por isso um dia
+// falhado recupera-se no seguinte, e a XP não pode ficar por gravar por isto.
+for (const { id, nick } of CHARACTERS) {
+  try {
+    const { novas, total } = await recolherMortes({ id, nick, dataDir: DATA_DIR });
+    console.log(`[${id}] mortes: ${novas} nova(s), ${total} gravada(s).`);
+  } catch (error) {
+    console.error(`[${id}] AVISO — mortes por ler: ${error.message}`);
+  }
+}

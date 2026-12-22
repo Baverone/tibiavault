@@ -5,6 +5,7 @@ import { createRoot } from 'react-dom/client';
 // cartões) e a app continuar a mandar no que é dela.
 import './styles/tokens.css';
 import './styles/theme.css';
+import './styles/resumo.css';
 import './styles/shell.css';
 import App from './App.tsx';
 

@@ -7,6 +7,7 @@ import { TimersPanel } from './components/timers/TimersPanel';
 import { HomePage } from './pages/HomePage';
 import { CharacterPage } from './pages/CharacterPage';
 import { MundoPage } from './pages/MundoPage';
+import { ResumoPage } from './pages/ResumoPage';
 import { PartilhaPage } from './pages/PartilhaPage';
 import { BossesPage } from './pages/BossesPage';
 import { StaminaCalculator } from './components/stamina/StaminaCalculator';
@@ -57,6 +58,8 @@ function App() {
     subtitle = loading
       ? `O que a XP diz hoje (${hoje.format(new Date())}).`
       : `O que a XP diz hoje (${hoje.format(new Date())}): ${niveis.join(', ')}.`;
+  } else if (page === 'resumo') {
+    content = <ResumoPage histories={histories} loading={loading} error={historyError} onRetry={retryHistory} />;
   } else if (page === 'partilha') {
     content = <PartilhaPage histories={histories} loading={loading} error={historyError} onRetry={retryHistory} />;
   } else if (page === 'stamina') {

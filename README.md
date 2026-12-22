@@ -85,6 +85,14 @@ dentro e fora dos eventos. Desenho:
   Exercise se quer gastar e a calculadora diz o skill com que se fica (sem
   evento e com Double Skill), em vez do nível objetivo.
 
+## Resumo mensal e anual (22/12/2026)
+
+Página «Resumo» (`#resumo`): um cartão por personagem, do mês ou do ano, ao jeito do «Ano no Tibia» do
+GuildStats. As contas estão em `src/domain/resumo.ts` e saem das leituras diárias, por isso os períodos
+novos aparecem sozinhos. As mortes gravam-se em `data/scraped-history/mortes/` (`scripts/lib/mortes.mjs`,
+na recolha diária) porque a ficha do Tibia só mostra 30 dias; antes de 22/11/2026 são um mínimo, tirado
+dos dias em que a XP desceu.
+
 ## Bosses e Bosstiary (22/11/2026)
 
 Página «Bosses» (`#bosses`): a rota de bosses de hoje, solo e team, e o Bosstiary de cada personagem.

@@ -1,0 +1,11 @@
+{
+  "desde": "2026-11-22",
+  "ultimaLeitura": "2026-12-22",
+  "mortes": [
+    {
+      "time": "2026-12-11T22:30:16Z",
+      "level": 635,
+      "reason": "Died at Level 635 by energetic book."
+    }
+  ]
+}

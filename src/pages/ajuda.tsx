@@ -98,6 +98,22 @@ export const PAGE_AJUDA: Partial<Record<PageId, ReactNode>> = {
       </p>
     </>
   ),
+  resumo: (
+    <>
+      <p>
+        <b>De onde vem.</b> Das leituras diárias de XP, que nunca se apagam: um mês ou um ano novos aparecem sozinhos na
+        lista e os antigos ficam cá. As leituras começam a 16/06/2026, por isso o ano de 2026 conta desde aí.
+      </p>
+      <p>
+        <b>As mortes.</b> Desde 22/11/2026 são as que o Tibia mostra na ficha da personagem, lidas e gravadas todos os
+        dias. Antes disso só se sabem as dos dias em que a XP desceu, e o número leva «≥».
+      </p>
+      <p>
+        <b>O título</b> sai dos números do período: XP em 70% dos dias ou mais dá «Jogador constante», um dia com 30% da
+        XP do mês dá «Dia de glória», nenhuma morte dá «Sobrevivente».
+      </p>
+    </>
+  ),
   partilha: (
     <>
       <p>

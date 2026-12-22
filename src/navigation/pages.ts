@@ -26,6 +26,7 @@ export type PageId =
   | 'inicio'
   | 'baverone'
   | 'bluey'
+  | 'resumo'
   | 'partilha'
   | 'stamina'
   | 'flechas'
@@ -65,6 +66,15 @@ export const PAGES: PageMeta[] = [
     label: PLAYERS[1].name,
     note: PLAYERS[1].vocation,
     icon: PLAYERS[1].icon,
+  },
+  {
+    // 22/12/2026: os cartões do mês e do ano, ao jeito do GuildStats.
+    id: 'resumo',
+    section: 'Personagens',
+    label: 'Resumo',
+    note: 'o mês e o ano de cada um',
+    icon: 'nivel',
+    subtitle: 'O mês e o ano de cada personagem: níveis, XP, mortes e o calendário dia a dia.',
   },
   {
     id: 'partilha',
