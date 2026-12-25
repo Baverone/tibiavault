@@ -3,6 +3,7 @@
     "bog frog",
     "cave parrot",
     "dark torturer",
+    "dread intruder",
     "floating savant",
     "gingerbread man",
     "glooth golem",
@@ -10,10 +11,16 @@
     "green frog",
     "hellfire fighter",
     "ice golem",
+    "mitmah scout",
+    "mitmah seer",
     "northern pike",
     "pigeon",
     "true dawnfire asura",
     "true midnight asura"
   ],
-  "echo": []
+  "echo": [
+    "knowledge-elemental",
+    "mitmah-seer",
+    "sparkion"
+  ]
 }
