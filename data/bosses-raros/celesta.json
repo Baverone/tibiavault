@@ -1,5 +1,5 @@
 {
- "lidoEm": "2026-12-24T11:11:24.429Z",
+ "lidoEm": "2026-12-25T11:11:11.890Z",
  "fonte": "https://guildstats.eu/bosses?world=Celesta",
  "bosses": [
   {
@@ -16,7 +16,7 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "nao",
-    "emDias": 3
+    "emDias": 2
    },
    "ultimoVisto": "2026-12-21",
    "ontem": 0
@@ -26,7 +26,7 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "nao",
-    "emDias": 3
+    "emDias": 2
    },
    "ultimoVisto": "2026-12-19",
    "ontem": 0
@@ -45,7 +45,7 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "pct",
-    "valor": 22.08
+    "valor": 29.55
    },
    "ultimoVisto": "2026-12-19",
    "ontem": 0
@@ -54,18 +54,18 @@
    "nome": "Captain Jones",
    "tipo": "Nemesis",
    "previsao": {
-    "tipo": "pct",
-    "valor": 34.38
+    "tipo": "nao",
+    "emDias": 5
    },
-   "ultimoVisto": "2026-12-15",
-   "ontem": 0
+   "ultimoVisto": "2026-12-24",
+   "ontem": 1
   },
   {
    "nome": "Chizzoron the Distorter",
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "pct",
-    "valor": 8.19
+    "valor": 8.6
    },
    "ultimoVisto": "2026-12-16",
    "ontem": 0
@@ -75,7 +75,7 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "pct",
-    "valor": 18.81
+    "valor": 24.83
    },
    "ultimoVisto": "2026-12-07",
    "ontem": 0
@@ -85,7 +85,7 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "nao",
-    "emDias": 3
+    "emDias": 2
    },
    "ultimoVisto": "2026-12-21",
    "ontem": 0
@@ -95,7 +95,7 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "pct",
-    "valor": 17.79
+    "valor": 22.12
    },
    "ultimoVisto": "2026-12-13",
    "ontem": 0
@@ -105,7 +105,7 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "nao",
-    "emDias": 5
+    "emDias": 4
    },
    "ultimoVisto": "2026-12-15",
    "ontem": 0
@@ -115,7 +115,7 @@
    "tipo": null,
    "previsao": {
     "tipo": "pct",
-    "valor": 29.89
+    "valor": 31.75
    },
    "ultimoVisto": "2026-12-19",
    "ontem": 0
@@ -125,17 +125,17 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "pct",
-    "valor": 20.94
+    "valor": 2.84
    },
-   "ultimoVisto": "2026-11-27",
-   "ontem": 0
+   "ultimoVisto": "2026-12-24",
+   "ontem": 1
   },
   {
    "nome": "Fernfang",
    "tipo": null,
    "previsao": {
     "tipo": "nao",
-    "emDias": 10
+    "emDias": 9
    },
    "ultimoVisto": "2026-12-14",
    "ontem": 0
@@ -145,7 +145,7 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "nao",
-    "emDias": 20
+    "emDias": 19
    },
    "ultimoVisto": "2026-12-13",
    "ontem": 0
@@ -155,7 +155,7 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "nao",
-    "emDias": 58
+    "emDias": 57
    },
    "ultimoVisto": "2026-09-12",
    "ontem": 0
@@ -165,7 +165,7 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "pct",
-    "valor": 4.63
+    "valor": 4.34
    },
    "ultimoVisto": "2026-12-22",
    "ontem": 0
@@ -175,7 +175,7 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "pct",
-    "valor": 9.45
+    "valor": 9.31
    },
    "ultimoVisto": "2026-12-22",
    "ontem": 0
@@ -185,7 +185,7 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "pct",
-    "valor": 20.14
+    "valor": 19.92
    },
    "ultimoVisto": "2026-12-14",
    "ontem": 0
@@ -195,7 +195,7 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "pct",
-    "valor": 4
+    "valor": 4.16
    },
    "ultimoVisto": "2026-12-10",
    "ontem": 0
@@ -214,7 +214,7 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "nao",
-    "emDias": 4
+    "emDias": 3
    },
    "ultimoVisto": "2026-12-22",
    "ontem": 0
@@ -224,7 +224,7 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "nao",
-    "emDias": 124
+    "emDias": 123
    },
    "ultimoVisto": "2026-11-17",
    "ontem": 0
@@ -234,7 +234,7 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "pct",
-    "valor": 40.33
+    "valor": 65.27
    },
    "ultimoVisto": "2026-12-16",
    "ontem": 0
@@ -244,7 +244,7 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "pct",
-    "valor": 30.68
+    "valor": 27.87
    },
    "ultimoVisto": "2026-12-10",
    "ontem": 0
@@ -254,7 +254,7 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "pct",
-    "valor": 12.44
+    "valor": 16.29
    },
    "ultimoVisto": "2026-12-16",
    "ontem": 0
@@ -264,7 +264,7 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "pct",
-    "valor": 12.94
+    "valor": 16.65
    },
    "ultimoVisto": "2026-12-18",
    "ontem": 0
@@ -274,7 +274,7 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "pct",
-    "valor": 23.33
+    "valor": 33.85
    },
    "ultimoVisto": "2026-12-17",
    "ontem": 0
@@ -284,7 +284,7 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "pct",
-    "valor": 10.64
+    "valor": 24.92
    },
    "ultimoVisto": "2026-12-18",
    "ontem": 0
@@ -294,7 +294,7 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "pct",
-    "valor": 3.56
+    "valor": 3.29
    },
    "ultimoVisto": "2026-12-20",
    "ontem": 0
@@ -304,7 +304,7 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "pct",
-    "valor": 11.73
+    "valor": 23.21
    },
    "ultimoVisto": "2026-12-12",
    "ontem": 0
@@ -314,7 +314,7 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "nao",
-    "emDias": 6
+    "emDias": 5
    },
    "ultimoVisto": "2026-12-16",
    "ontem": 0
@@ -324,7 +324,7 @@
    "tipo": null,
    "previsao": {
     "tipo": "pct",
-    "valor": 25.74
+    "valor": 30.36
    },
    "ultimoVisto": "2026-12-08",
    "ontem": 0
@@ -334,7 +334,7 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "nao",
-    "emDias": 138
+    "emDias": 137
    },
    "ultimoVisto": "2026-11-24",
    "ontem": 0
@@ -353,7 +353,7 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "nao",
-    "emDias": 4
+    "emDias": 3
    },
    "ultimoVisto": "2026-12-14",
    "ontem": 0
@@ -363,10 +363,10 @@
    "tipo": null,
    "previsao": {
     "tipo": "pct",
-    "valor": 53.23
+    "valor": 13.19
    },
-   "ultimoVisto": "2026-12-18",
-   "ontem": 0
+   "ultimoVisto": "2026-12-24",
+   "ontem": 1
   },
   {
    "nome": "Ocyakao",
@@ -382,7 +382,7 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "nao",
-    "emDias": 2
+    "emDias": 1
    },
    "ultimoVisto": "2026-12-12",
    "ontem": 0
@@ -392,10 +392,10 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "nao",
-    "emDias": 153
+    "emDias": 152
    },
    "ultimoVisto": "2026-12-23",
-   "ontem": 1
+   "ontem": 0
   },
   {
    "nome": "Owin",
@@ -424,14 +424,14 @@
     "emDias": null
    },
    "ultimoVisto": "2026-12-23",
-   "ontem": 1
+   "ontem": 0
   },
   {
    "nome": "Rukor Zad",
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "pct",
-    "valor": 9.24
+    "valor": 20.89
    },
    "ultimoVisto": "2026-12-18",
    "ontem": 0
@@ -441,7 +441,7 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "nao",
-    "emDias": 7
+    "emDias": 6
    },
    "ultimoVisto": "2026-12-18",
    "ontem": 0
@@ -450,8 +450,8 @@
    "nome": "Sir Valorcrest",
    "tipo": "Nemesis",
    "previsao": {
-    "tipo": "nao",
-    "emDias": 1
+    "tipo": "pct",
+    "valor": 15.82
    },
    "ultimoVisto": "2026-12-20",
    "ontem": 0
@@ -461,7 +461,7 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "pct",
-    "valor": 17.14
+    "valor": 21.43
    },
    "ultimoVisto": "2026-12-13",
    "ontem": 0
@@ -480,7 +480,7 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "nao",
-    "emDias": 71
+    "emDias": 70
    },
    "ultimoVisto": "2026-10-02",
    "ontem": 0
@@ -490,27 +490,27 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "nao",
-    "emDias": 5
+    "emDias": 4
    },
    "ultimoVisto": "2026-12-23",
-   "ontem": 1
+   "ontem": 0
   },
   {
    "nome": "The Blightfather",
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "nao",
-    "emDias": 4
+    "emDias": 3
    },
    "ultimoVisto": "2026-12-23",
-   "ontem": 1
+   "ontem": 0
   },
   {
    "nome": "The Evil Eye",
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "nao",
-    "emDias": 2
+    "emDias": 1
    },
    "ultimoVisto": "2026-12-20",
    "ontem": 0
@@ -520,7 +520,7 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "nao",
-    "emDias": 2
+    "emDias": 1
    },
    "ultimoVisto": "2026-12-14",
    "ontem": 0
@@ -529,8 +529,7 @@
    "nome": "The Handmaiden",
    "tipo": "Nemesis",
    "previsao": {
-    "tipo": "pct",
-    "valor": 29.17
+    "tipo": "baixa"
    },
    "ultimoVisto": "2026-12-03",
    "ontem": 0
@@ -540,7 +539,7 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "nao",
-    "emDias": 9
+    "emDias": 8
    },
    "ultimoVisto": "2026-12-19",
    "ontem": 0
@@ -550,7 +549,7 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "pct",
-    "valor": 18.7
+    "valor": 22.79
    },
    "ultimoVisto": "2026-12-16",
    "ontem": 0
@@ -560,7 +559,7 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "pct",
-    "valor": 13.06
+    "valor": 15.69
    },
    "ultimoVisto": "2026-12-01",
    "ontem": 0
@@ -570,7 +569,7 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "nao",
-    "emDias": 4
+    "emDias": 3
    },
    "ultimoVisto": "2026-12-14",
    "ontem": 0
@@ -580,7 +579,7 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "pct",
-    "valor": 9.82
+    "valor": 5.33
    },
    "ultimoVisto": "2026-12-15",
    "ontem": 0
@@ -590,7 +589,7 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "pct",
-    "valor": 10.15
+    "valor": 11.35
    },
    "ultimoVisto": "2026-12-04",
    "ontem": 0
@@ -600,17 +599,17 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "pct",
-    "valor": 4.8
+    "valor": 4.84
    },
-   "ultimoVisto": "2026-12-22",
-   "ontem": 0
+   "ultimoVisto": "2026-12-24",
+   "ontem": 1
   },
   {
    "nome": "Tzumrah The Dazzler",
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "nao",
-    "emDias": 4
+    "emDias": 3
    },
    "ultimoVisto": "2026-12-08",
    "ontem": 0
@@ -620,17 +619,17 @@
    "tipo": null,
    "previsao": {
     "tipo": "pct",
-    "valor": 26.13
+    "valor": 23.65
    },
-   "ultimoVisto": "2026-12-19",
-   "ontem": 0
+   "ultimoVisto": "2026-12-24",
+   "ontem": 1
   },
   {
    "nome": "Warlord Ruzad",
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "pct",
-    "valor": 11.63
+    "valor": 23.74
    },
    "ultimoVisto": "2026-12-18",
    "ontem": 0
@@ -640,17 +639,17 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "pct",
-    "valor": 8.37
+    "valor": 6.58
    },
-   "ultimoVisto": "2026-12-16",
-   "ontem": 0
+   "ultimoVisto": "2026-12-24",
+   "ontem": 1
   },
   {
    "nome": "Willi Wasp",
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "pct",
-    "valor": 20.71
+    "valor": 28.18
    },
    "ultimoVisto": "2026-12-18",
    "ontem": 0
@@ -660,7 +659,7 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "pct",
-    "valor": 18.74
+    "valor": 23.27
    },
    "ultimoVisto": "2026-12-13",
    "ontem": 0
@@ -670,17 +669,17 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "nao",
-    "emDias": 4
+    "emDias": 3
    },
    "ultimoVisto": "2026-12-23",
-   "ontem": 1
+   "ontem": 0
   },
   {
    "nome": "yetis",
    "tipo": null,
    "previsao": {
     "tipo": "nao",
-    "emDias": 6
+    "emDias": 5
    },
    "ultimoVisto": "2026-12-12",
    "ontem": 0
@@ -699,7 +698,7 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "pct",
-    "valor": 27.76
+    "valor": 38.94
    },
    "ultimoVisto": "2026-12-17",
    "ontem": 0
@@ -708,8 +707,8 @@
    "nome": "Zomba",
    "tipo": "Nemesis",
    "previsao": {
-    "tipo": "nao",
-    "emDias": 1
+    "tipo": "pct",
+    "valor": 9.17
    },
    "ultimoVisto": "2026-12-22",
    "ontem": 0
@@ -719,7 +718,7 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "pct",
-    "valor": 8.18
+    "valor": 8.64
    },
    "ultimoVisto": "2026-12-16",
    "ontem": 0
@@ -729,7 +728,7 @@
    "tipo": "Nemesis",
    "previsao": {
     "tipo": "nao",
-    "emDias": 14
+    "emDias": 13
    },
    "ultimoVisto": "2026-12-19",
    "ontem": 0
