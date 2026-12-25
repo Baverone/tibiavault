@@ -93,6 +93,21 @@ novos aparecem sozinhos. As mortes gravam-se em `data/scraped-history/mortes/` (
 na recolha diária) porque a ficha do Tibia só mostra 30 dias; antes de 22/11/2026 são um mínimo, tirado
 dos dias em que a XP desceu.
 
+## Bestiary: Soul Cores e Echo Wardens (25/12/2026)
+
+Página «Bestiary» (`#bestiary`), ao jeito do Cyclopedia do jogo. Pedido do André: em cada criatura, um visto à
+esquerda (Soul Core) e outro à direita (Echo Warden), para cada personagem, e a lista das Soul Cores a comprar para o
+Monk — primeiro as que o Paladin também não tem.
+
+- **O catálogo** (fixo): `src/data/bestiary/catalogo.json`, gerado por `node scripts/bestiary/gerarCatalogo.mjs` a
+  partir da `mathiasbynens/tibia-json` (retrato da TibiaWiki) e da TibiaData (imagens). Correr outra vez quando um
+  update trouxer criaturas. `data/bestiary-fontes/looks.json` são os outfits (do opentibiabr/canary) para as criaturas
+  sem imagem oficial; sem nenhuma das duas aparece a inicial.
+- **Os vistos**: `data/bestiary/<personagem>.json`, gravados pelo browser com a chave do GitHub, 2,5 s depois do último
+  clique. Até o GitHub confirmar, cada visto fica no aparelho (`tibiavault:bestiary-fila:…`, uma entrada por visto).
+- **A Soul Core guarda-se pelo nome do item**, o Echo pela criatura: Butterfly, Horse e Nomad têm variantes com a mesma
+  core. Só as Common e Uncommon têm Echo Warden; o total de charm points (8722) está num teste.
+
 ## Bosses e Bosstiary (22/11/2026)
 
 Página «Bosses» (`#bosses`): a rota de bosses de hoje, solo e team, e o Bosstiary de cada personagem.

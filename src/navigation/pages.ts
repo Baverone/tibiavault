@@ -30,6 +30,7 @@ export type PageId =
   | 'partilha'
   | 'stamina'
   | 'flechas'
+  | 'bestiary'
   | 'bosses'
   | 'mundo';
 
@@ -99,6 +100,15 @@ export const PAGES: PageMeta[] = [
     note: 'quantas gastas por minuto',
     icon: 'flecha',
     subtitle: 'Quantas flechas por minuto gastaste numa caçada, e a tabela de totais para as taxas mais comuns.',
+  },
+  {
+    // 25/12/2026: as Soul Cores e os Echo Wardens de cada personagem.
+    id: 'bestiary',
+    section: 'Hunt',
+    label: 'Bestiary',
+    note: 'Soul Cores e Echo',
+    icon: 'livro',
+    subtitle: 'Que Soul Cores e que Echo Wardens cada personagem já tem, e que Soul Cores falta comprar.',
   },
   {
     // 22/11/2026: a rota de bosses de hoje e o Bosstiary de cada personagem.

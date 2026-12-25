@@ -1,3 +1,4 @@
+import { Suspense, lazy } from 'react';
 import { PLAYERS, playerBySlug } from './constants/players';
 import { useHashRoute } from './hooks/useHashRoute';
 import { useAllCharacters } from './hooks/useAllCharacters';
@@ -13,6 +14,9 @@ import { BossesPage } from './pages/BossesPage';
 import { StaminaCalculator } from './components/stamina/StaminaCalculator';
 import { ArrowsCalculator } from './components/arrows/ArrowsCalculator';
 import { PAGE_AJUDA } from './pages/ajuda';
+
+// À parte: traz o catálogo das 845 criaturas, que as outras páginas não usam.
+const BestiaryPage = lazy(() => import('./pages/BestiaryPage').then((m) => ({ default: m.BestiaryPage })));
 
 const hoje = new Intl.DateTimeFormat('pt-PT', { day: '2-digit', month: '2-digit', year: 'numeric' });
 
@@ -66,6 +70,12 @@ function App() {
     content = <StaminaCalculator />;
   } else if (page === 'flechas') {
     content = <ArrowsCalculator />;
+  } else if (page === 'bestiary') {
+    content = (
+      <Suspense fallback={<p className="nota">A abrir o Bestiary…</p>}>
+        <BestiaryPage />
+      </Suspense>
+    );
   } else if (page === 'bosses') {
     content = <BossesPage histories={histories} />;
   } else {

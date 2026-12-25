@@ -1,0 +1,96 @@
+// Os vistos do Bestiary e a lista de Soul Cores a comprar (25/12/2026).
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import {
+  NIVEIS,
+  VAZIO,
+  aplicar,
+  chaveDe,
+  consulta,
+  contar,
+  filtrar,
+  limparEstado,
+  listaCompras,
+  pontosEcho,
+  temEcho,
+  type Criatura,
+} from './bestiary.ts';
+
+const catalogo = JSON.parse(readFileSync(new URL('../../data/bestiary/catalogo.json', import.meta.url), 'utf8')) as Criatura[];
+const de = (id: string) => {
+  const c = catalogo.find((x) => x.id === id);
+  assert.ok(c, `falta ${id}`);
+  return c;
+};
+const TUDO = { classe: null, procura: '', filtro: 'todas', nivel: null } as const;
+const nada = consulta(VAZIO);
+
+test('o catálogo não tem ids repetidos nem criaturas sem classe, dificuldade ou Soul Core', () => {
+  assert.equal(new Set(catalogo.map((c) => c.id)).size, catalogo.length);
+  for (const c of catalogo) {
+    assert.ok(c.classe && NIVEIS.includes(c.nivel), c.nome);
+    assert.match(c.core, / soul core$/, c.nome);
+  }
+});
+
+test('os charm points de Echo batem com o total publicado pela tibia-json (8722)', () => {
+  assert.equal(contar(catalogo, () => true).pontosEcho, 8722);
+  assert.equal(catalogo.reduce((n, c) => n + pontosEcho(c), 0), 8722);
+});
+
+test('só as Common e Uncommon têm Echo Warden', () => {
+  assert.equal(temEcho(de('dragon')), true);
+  assert.equal(temEcho(de('acolyte-of-darkness')), false);
+  assert.equal(pontosEcho(de('acolyte-of-darkness')), 0);
+});
+
+test('as variantes partilham a Soul Core mas não o Echo', () => {
+  const tem = consulta(aplicar(VAZIO, [{ marca: 'core', chave: chaveDe(de('nomad-blue'), 'core'), tem: true }]));
+  assert.equal(tem(de('nomad-female'), 'core'), true);
+  assert.equal(tem(de('nomad-female'), 'echo'), false);
+  assert.equal(contar(catalogo, tem).cores, 1);
+});
+
+test('aplicar põe e tira, e repetir o mesmo visto não muda nada', () => {
+  const um = aplicar(VAZIO, [
+    { marca: 'core', chave: 'dragon', tem: true },
+    { marca: 'echo', chave: 'dragon', tem: true },
+  ]);
+  assert.deepEqual(um, { cores: ['dragon'], echo: ['dragon'] });
+  assert.deepEqual(aplicar(um, [{ marca: 'core', chave: 'dragon', tem: true }]), um);
+  assert.deepEqual(aplicar(um, [{ marca: 'core', chave: 'dragon', tem: false }]), { cores: [], echo: ['dragon'] });
+});
+
+test('um ficheiro estragado lê-se como vazio, e o que se percebe fica', () => {
+  assert.deepEqual(limparEstado(null), VAZIO);
+  assert.deepEqual(limparEstado({ cores: ['rat', 3, 'bug', 'rat'], echo: 'x' }), { cores: ['bug', 'rat'], echo: [] });
+});
+
+test('a lista de compras: primeiro as que faltam aos dois, uma linha por core, as fáceis à frente', () => {
+  const bluey = consulta({ cores: ['demon'], echo: [] });
+  const baverone = consulta({ cores: ['demon', 'dragon'], echo: [] });
+  const { aosDois, soAEste } = listaCompras(catalogo, bluey, baverone);
+  assert.deepEqual(soAEste.map((c) => c.id), ['dragon']);
+  const nomes = aosDois.map((c) => c.core);
+  assert.equal(new Set(nomes).size, nomes.length);
+  assert.equal(nomes.filter((n) => n === 'nomad soul core').length, 1);
+  assert.ok(!nomes.includes('demon soul core') && !nomes.includes('dragon soul core'));
+  assert.equal(aosDois.length + soAEste.length, contar(catalogo, nada).coresTotal - 1);
+  assert.equal(aosDois[0].nivel, 'Harmless');
+  assert.equal(aosDois.at(-1)!.nivel, 'Challenging');
+});
+
+test('os filtros', () => {
+  const eu = consulta({ cores: ['dragon'], echo: ['dragon'] });
+  const outro = consulta({ cores: ['demon'], echo: [] });
+  const ids = (c: Partial<Parameters<typeof filtrar>[1]>) => filtrar(catalogo, { ...TUDO, ...c }, eu, outro).map((x) => x.id);
+  assert.equal(ids({}).length, catalogo.length);
+  assert.ok(ids({ procura: ' DRAG ' }).includes('dragon'));
+  assert.ok(!ids({ filtro: 'sem-core' }).includes('dragon'));
+  assert.ok(ids({ filtro: 'sem-core' }).includes('demon'));
+  assert.ok(!ids({ filtro: 'sem-core-dois' }).includes('demon'));
+  assert.ok(!ids({ filtro: 'sem-echo' }).includes('dragon'));
+  assert.ok(!ids({ filtro: 'sem-echo' }).includes('acolyte-of-darkness'));
+  assert.ok(ids({ classe: 'Dragon', nivel: 'Medium' }).every((id) => de(id).classe === 'Dragon' && de(id).nivel === 'Medium'));
+});

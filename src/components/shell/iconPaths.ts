@@ -25,6 +25,7 @@ export const ICON_PATHS = {
   // `constants/players.ts`. Ficam aqui para o conjunto ser mesmo um só.
   arco: 'M3 21 21 3M21 3h-7M21 3v7M7 13l4 4',
   lotus: 'M12 21s-8-4-8-11c0-4 4-7 8-2 4-5 8-2 8 2 0 7-8 11-8 11zM12 12.6v.01',
+  livro: 'M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z',
   timer: 'M12 22a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 8v5l3 2M9 2h6',
   stamina: 'M3 8.5h13a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2zM21 11v2M5 10.5v3',
   flecha: 'M2 22 22 2M22 2h-7M22 2v7M6 14l4 4',

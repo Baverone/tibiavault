@@ -62,6 +62,30 @@ export const PAGE_AJUDA: Partial<Record<PageId, ReactNode>> = {
   ),
   baverone: personagem,
   bluey: personagem,
+  bestiary: (
+    <>
+      <p>
+        <b>Os dois vistos.</b> À esquerda, a Soul Core; à direita, o Echo Warden (a primeira morte dá charm points: 1, 2,
+        5, 10, 15 ou 30, conforme a dificuldade). São do personagem escolhido em cima. O ponto colorido por baixo de um
+        visto quer dizer que o outro personagem já o tem. As criaturas Rare e Very Rare não aparecem nos Echo Raids, por
+        isso não têm visto à direita.
+      </p>
+      <p>
+        <b>Soul Cores a comprar.</b> Primeiro as que faltam aos dois: o Soulpit dá a mastery a quem estiver vivo no fim, até
+        5 personagens, por isso uma core pode servir ao Bluey e ao Baverone se forem juntos. Carregar no nome da core
+        copia-o para procurares no Market.
+      </p>
+      <p>
+        <b>Variantes.</b> As três Butterfly, os três Horse e os três Nomad têm uma Soul Core por grupo: marcar uma marca as
+        três.
+      </p>
+      <p>
+        <b>A gravação</b> faz-se no GitHub, com a chave deste aparelho. Sem chave, os vistos ficam guardados só aqui e
+        seguem quando a houver. <b>As fontes:</b> a lista é um retrato da TibiaWiki (tibia-json) e as imagens vêm do
+        tibia.com e, para as que ele não tem, do outfit-images.ots.me.
+      </p>
+    </>
+  ),
   bosses: (
     <>
       <p>
