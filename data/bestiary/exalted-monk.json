@@ -1,10 +1,13 @@
 {
   "cores": [
+    "angry sugar fairy",
     "bog frog",
     "cave parrot",
+    "cream blob",
     "dark torturer",
     "dread intruder",
     "floating savant",
+    "fruit drop",
     "gingerbread man",
     "glooth golem",
     "gorger inferniarch",
@@ -15,8 +18,12 @@
     "mitmah seer",
     "northern pike",
     "pigeon",
+    "sugar cube",
+    "sugar cube worker",
     "true dawnfire asura",
-    "true midnight asura"
+    "true midnight asura",
+    "truffle",
+    "truffle cook"
   ],
   "echo": [
     "knowledge-elemental",
