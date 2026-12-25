@@ -1,6 +1,7 @@
 {
   "cores": [
     "angry sugar fairy",
+    "bashmu",
     "behemoth",
     "bog frog",
     "cave parrot",
@@ -14,9 +15,11 @@
     "glooth bandit",
     "glooth golem",
     "gorger inferniarch",
+    "green djinn",
     "green frog",
     "hellfire fighter",
     "ice golem",
+    "juvenile bashmu",
     "lost basher",
     "mitmah scout",
     "mitmah seer",
@@ -26,6 +29,7 @@
     "pigeon",
     "raubritter marksman",
     "raubritter skirmisher",
+    "squid warden",
     "sugar cube",
     "sugar cube worker",
     "true dawnfire asura",
@@ -35,10 +39,15 @@
     "witch"
   ],
   "echo": [
+    "animated-feather",
+    "brain-squid",
+    "choking-fear",
     "knowledge-elemental",
     "mitmah-seer",
     "norcferatu-heartless",
+    "rage-squid",
     "sparkion",
+    "squid-warden",
     "varg"
   ]
 }
