@@ -9,6 +9,7 @@
     "dread intruder",
     "floating savant",
     "fruit drop",
+    "furious troll",
     "gingerbread man",
     "glooth bandit",
     "glooth golem",
@@ -16,8 +17,11 @@
     "green frog",
     "hellfire fighter",
     "ice golem",
+    "lost basher",
     "mitmah scout",
     "mitmah seer",
+    "norcferatu heartless",
+    "norcferatu nightweaver",
     "northern pike",
     "pigeon",
     "raubritter marksman",
@@ -33,6 +37,8 @@
   "echo": [
     "knowledge-elemental",
     "mitmah-seer",
-    "sparkion"
+    "norcferatu-heartless",
+    "sparkion",
+    "varg"
   ]
 }
