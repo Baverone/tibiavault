@@ -1,4 +1,4 @@
-import { estrelas, raridade, temEcho, type Criatura, type Marca } from '../../domain/bestiary/bestiary';
+import { temEcho, type Criatura, type Marca } from '../../domain/bestiary/bestiary';
 import { ImagemCriatura } from './ImagemCriatura';
 
 interface Props {
@@ -12,47 +12,37 @@ interface Props {
   marcar: (marca: Marca, tem: boolean) => void;
 }
 
-/** Uma criatura, com a Soul Core no canto esquerdo e o Echo Warden no direito. */
+/**
+ * Uma criatura como no jogo: o triângulo da Soul Core no canto esquerdo da
+ * moldura e o do Echo Warden no direito, apagados até se carregar neles.
+ */
 export function CriaturaQuadro({ c, core, echo, outroCore, outroEcho, outroNome, outroCor, marcar }: Props) {
-  const canto = (marca: Marca, rotulo: string, tem: boolean, outroTem: boolean) => (
-    <span className={`best-canto ${marca}`}>
-      <label title={outroTem ? `${rotulo} · o ${outroNome} já tem` : rotulo}>
+  const canto = (marca: Marca, rotulo: string, tem: boolean, outroTem: boolean) => {
+    const estado = `${rotulo}: ${tem ? 'já tens' : 'falta'}${outroTem ? ` · o ${outroNome} já tem` : ''}`;
+    return (
+      <label className={`best-canto ${marca}`} title={estado}>
         <input
           type="checkbox"
           checked={tem}
           aria-label={`${rotulo}: ${c.nome}${outroTem ? ` (o ${outroNome} já tem)` : ''}`}
           onChange={(e) => marcar(marca, e.target.checked)}
         />
-        <i className={`best-visto ${marca}${tem ? ' on' : ''}`} aria-hidden="true" />
+        <i className={`best-visto ${marca}`} aria-hidden="true" />
+        {outroTem && <i className="best-ponto" style={{ background: outroCor }} aria-hidden="true" />}
       </label>
-      {outroTem && <i className="best-ponto" style={{ background: outroCor }} aria-hidden="true" />}
-    </span>
-  );
-  const n = estrelas(c.nivel);
+    );
+  };
+  const total = temEcho(c) ? 2 : 1;
+  const feitos = Number(core) + Number(echo && temEcho(c));
   return (
-    <li className={`best-quadro${core && (echo || !temEcho(c)) ? ' completo' : ''}`}>
-      <h3 title={c.nome}>{c.nome}</h3>
+    <li className="best-quadro">
+      <h3 title={`${c.nome} · ${c.nivel} · ${c.ocorrencia}`}>{c.nome}</h3>
       <div className="best-moldura">
-        {canto('core', 'Soul Core', core, outroCore)}
         <ImagemCriatura c={c} />
+        {canto('core', 'Soul Core', core, outroCore)}
         {temEcho(c) && canto('echo', 'Echo Warden', echo, outroEcho)}
       </div>
-      <div className="best-pe">
-        <span title={`Dificuldade: ${c.nivel}`}>
-          <span className="best-estrelas" aria-hidden="true">
-            {'★'.repeat(n)}
-            <i>{'★'.repeat(5 - n)}</i>
-          </span>
-          <span className="best-sr">{c.nivel}</span>
-        </span>
-        <span title={`Ocorrência: ${c.ocorrencia}`}>
-          <span className="best-raridade" aria-hidden="true">
-            {'◆'.repeat(raridade(c.ocorrencia))}
-            <i>{'◆'.repeat(4 - raridade(c.ocorrencia))}</i>
-          </span>
-          <span className="best-sr">{c.ocorrencia}</span>
-        </span>
-      </div>
+      {feitos === total ? <i className="best-feito" role="img" aria-label="Completa" /> : <span className="best-linha">{`${feitos} / ${total}`}</span>}
     </li>
   );
 }

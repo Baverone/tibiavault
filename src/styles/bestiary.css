@@ -1,5 +1,6 @@
-/* Bestiary (25/12/2026): a janela cinzenta do cliente do Tibia, dentro da casca
-   do site. As cores do cliente vivem só aqui, em `.best-janela`. */
+/* Bestiary (25/12/2026): a janela do Cyclopedia do cliente do Tibia, dentro da casca
+   do site. As cores do cliente vivem só aqui, em `.best-janela`; as peças estão em
+   src/assets/tibia-ui (ver o ORIGEM.md de lá). */
 
 .best-topo {
   display: flex;
@@ -41,141 +42,166 @@
   color: var(--cor);
 }
 
-.best-janela {
-  --claro: #757575;
-  --escuro: #232323;
-  --fundo: #454545;
-  --poco: #2e2e2e;
-  --texto: #dfdfdf;
-  --texto2: #b9b9b9;
-  margin-top: 16px;
-  padding: 3px;
-  background: var(--fundo);
-  color: var(--texto);
-  border: 1px solid #000;
-  box-shadow:
-    inset 1px 1px 0 var(--claro),
-    inset -1px -1px 0 var(--escuro);
-  font: 12px/1.45 Verdana, 'DejaVu Sans', Geneva, sans-serif;
-}
-.best-barra {
-  text-align: center;
-  font-weight: 700;
-  font-size: 12px;
-  padding: 4px 8px;
-  color: var(--texto2);
-  border-bottom: 1px solid var(--escuro);
-  box-shadow: 0 1px 0 var(--claro);
-}
-.best-gravacao {
-  margin: 0;
-  padding: 5px 10px 0;
-  height: 23px;
-  font-size: 11px;
-  text-align: right;
-  color: var(--texto2);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
 .best-filtros {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  padding: 6px 10px 4px;
 }
-.best-filtros input,
-.best-filtros select,
-.best-botao {
-  font: inherit;
-  color: var(--texto);
-  min-height: 32px;
-  padding: 4px 8px;
-  border: 1px solid #000;
-  border-radius: 0;
-}
-.best-filtros input,
 .best-filtros select {
-  background: var(--poco);
-  box-shadow: inset 1px 1px 0 var(--escuro), inset -1px -1px 0 #555;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink);
+  background: var(--card2);
+  border: 1px solid var(--line2);
+  border-radius: var(--r);
+  min-height: 36px;
+  padding: 4px 8px;
 }
-.best-filtros input {
-  flex: 1 1 180px;
+.best-filtros select:disabled {
+  opacity: 0.5;
 }
-.best-botao {
-  background: #5a5a5a;
-  box-shadow:
-    inset 1px 1px 0 #8a8a8a,
-    inset -1px -1px 0 var(--escuro);
+
+/* ---- A janela: 700 px de largura e quadros de 127 × 120, como no cliente ---- */
+.best-janela {
+  --claro: #747474;
+  --escuro: #272727;
+  --texto: #c2c2c2;
+  --titulo: #a6a6a6;
+  --pedra: url('../assets/tibia-ui/fundo.png');
+  max-width: 700px;
+  margin: 16px auto 0;
+  padding: 0 4px 6px;
+  background: var(--pedra);
+  color: var(--texto);
+  border: 2px solid;
+  border-color: var(--claro) var(--escuro) var(--escuro) var(--claro);
+  font: 700 11px/14px Verdana, 'DejaVu Sans', Geneva, sans-serif;
+}
+.best-janela button {
+  font: inherit;
+}
+.best-janela :is(button, a, input):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+}
+.best-barra {
+  margin: 0 -4px;
+  padding: 2px 8px 3px;
+  text-align: center;
+  color: var(--titulo);
+  background: rgb(0 0 0 / 26%);
+}
+.best-abas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+  margin: 8px 6px 8px;
+  border: 1px solid;
+  border-color: #000 var(--claro) var(--claro) #000;
+}
+.best-aba {
+  all: unset;
+  display: block;
+  width: 34px;
+  height: 34px;
+  background-position: 0 0;
+  background-repeat: no-repeat;
+}
+button.best-aba,
+a.best-aba {
   cursor: pointer;
 }
-.best-botao:hover {
-  background: #666;
+.best-aba:is(a, button):active {
+  background-position: 0 -34px;
 }
-.best-legenda,
+.best-aba.bestiary {
+  width: 150px;
+  background-image: url('../assets/tibia-ui/aba-bestiary.png');
+}
+.best-aba.bestiary:active {
+  background-position: 0 0;
+}
+.best-aba.items {
+  background-image: url('../assets/tibia-ui/aba-items.png');
+}
+.best-aba.charms {
+  background-image: url('../assets/tibia-ui/aba-charms.png');
+}
+.best-aba.map {
+  background-image: url('../assets/tibia-ui/aba-map.png');
+}
+.best-aba.houses {
+  background-image: url('../assets/tibia-ui/aba-houses.png');
+}
+.best-aba.character {
+  background-image: url('../assets/tibia-ui/aba-character.png');
+}
+.best-aba.bosstiary {
+  background-image: url('../assets/tibia-ui/aba-bosstiary.png');
+}
+.best-aba.bossSlot {
+  background-image: url('../assets/tibia-ui/aba-bossSlot.png');
+}
+.best-aba.magical {
+  background-image: url('../assets/tibia-ui/aba-magical.png');
+}
+
+/* A área dos quadros. A altura é fixa para os botões das páginas não fugirem. */
+.best-poco {
+  margin: 0 6px;
+  min-height: 384px;
+  border: 1px solid;
+  border-color: #000 var(--claro) var(--claro) #000;
+}
 .best-vazio,
 .best-desfazer {
   margin: 8px 10px;
-  color: var(--texto2);
 }
 .best-vazio {
-  padding: 24px 0;
+  padding: 160px 0;
   text-align: center;
-}
-.best-legenda .best-visto {
-  width: 14px;
-  height: 14px;
-  vertical-align: -3px;
 }
 .best-desfazer {
   position: sticky;
   top: var(--sticky);
   z-index: 2;
-  background: var(--poco);
+  background: #363636;
   padding: 6px 10px;
 }
-
 .best-grelha {
   list-style: none;
   margin: 0;
-  padding: 10px;
+  padding: 5px;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(136px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-auto-rows: 120px;
+  gap: 5px;
 }
 .best-quadro {
+  position: relative;
   min-width: 0;
-  background: #3b3b3b;
-  border: 1px solid #000;
-  box-shadow:
-    inset 1px 1px 0 var(--claro),
-    inset -1px -1px 0 var(--escuro);
-  content-visibility: auto;
-  contain-intrinsic-size: auto 156px;
-}
-.best-quadro.completo {
-  background: #35442f;
+  text-align: center;
+  background: linear-gradient(rgb(0 0 0 / 22%) 16px, #292929 16px, #292929 17px, transparent 17px), var(--pedra);
+  border: 2px solid;
+  border-color: var(--claro) var(--escuro) var(--escuro) var(--claro);
 }
 .best-quadro > button {
   all: unset;
   box-sizing: border-box;
   display: block;
   width: 100%;
+  height: 100%;
   cursor: pointer;
-}
-.best-quadro > button:hover {
-  background: #505050;
 }
 .best-quadro > button:focus-visible {
   outline: 2px solid var(--accent);
 }
 .best-quadro h3 {
   margin: 0;
-  padding: 5px 6px;
-  font: 700 11.5px/1.3 Verdana, 'DejaVu Sans', Geneva, sans-serif;
+  padding: 1px 3px 2px;
+  font: inherit;
   letter-spacing: 0;
-  text-align: center;
-  color: var(--texto);
+  color: var(--titulo);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -184,13 +210,20 @@
   position: relative;
   display: grid;
   place-items: center;
-  height: 92px;
-  margin: 0 5px;
-  background: var(--poco);
-  border: 1px solid #000;
-  box-shadow: inset -1px -1px 0 #555;
+  width: 64px;
+  height: 64px;
+  margin: 4px auto 4px;
+  /* A borda conta para os 64 px e fica por baixo da imagem, como no cliente. */
+  box-shadow:
+    inset 2px 2px 0 var(--claro),
+    inset -2px -2px 0 var(--escuro);
 }
-.best-moldura img,
+.best-quadro > button:active .best-moldura {
+  box-shadow:
+    inset 2px 2px 0 var(--escuro),
+    inset -2px -2px 0 var(--claro);
+}
+.best-moldura > img,
 .best-grupo img {
   image-rendering: pixelated;
   object-fit: contain;
@@ -204,106 +237,200 @@
   color: #8f8f8f;
   border: 1px dashed #6a6a6a;
 }
+.best-linha {
+  display: block;
+  font-variant-numeric: tabular-nums;
+  line-height: 13px;
+}
+.best-feito {
+  display: block;
+  width: 12px;
+  height: 9px;
+  margin: 5px auto 0;
+  background: url('../assets/tibia-ui/checkmark-icon.png');
+}
 
+/* Os cantos: o desenho tem 20 px, mas carrega-se em toda a lateral do quadro. */
 .best-canto {
   position: absolute;
   top: 0;
-  display: grid;
-  justify-items: center;
+  width: 52px;
+  height: 46px;
+  cursor: pointer;
 }
 .best-canto.core {
-  left: 0;
+  left: -24px;
 }
 .best-canto.echo {
-  right: 0;
-}
-.best-canto label {
-  display: block;
-  padding: 4px;
-  cursor: pointer;
+  right: -24px;
 }
 .best-canto input {
   position: absolute;
-  opacity: 0;
-  width: 28px;
-  height: 28px;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   margin: 0;
+  opacity: 0;
   cursor: pointer;
-}
-.best-canto input:focus-visible + .best-visto {
-  outline: 2px solid var(--accent);
-  outline-offset: 1px;
 }
 .best-visto {
   display: inline-block;
-  position: relative;
-  box-sizing: border-box;
-  width: 22px;
-  height: 22px;
-  background: #1d1d1d;
-  border: 1px solid #8a8a8a;
+  width: 20px;
+  height: 20px;
+  background: url('../assets/tibia-ui/indicator_soulcore.png');
+  image-rendering: pixelated;
 }
-/* Forma e cor: a Soul Core é quadrada e azul, o Echo é redondo e dourado. */
 .best-visto.echo {
-  border-radius: 50%;
+  background-image: url('../assets/tibia-ui/indicator_echo.png');
 }
-.best-visto.core.on {
-  background: #1f6fb2;
-  border-color: #8cc8ff;
-}
-.best-visto.echo.on {
-  background: #a87412;
-  border-color: #ffd883;
-}
-.best-visto.on::after {
-  content: '';
+.best-canto .best-visto {
   position: absolute;
-  left: 34%;
-  top: 12%;
-  width: 24%;
-  height: 50%;
-  border: solid #fff;
-  border-width: 0 2.5px 2.5px 0;
-  transform: rotate(45deg);
+  top: 0;
+  pointer-events: none;
+  filter: grayscale(1) brightness(0.55);
+  opacity: 0.6;
+}
+.best-canto.core .best-visto {
+  left: 24px;
+}
+.best-canto.echo .best-visto {
+  right: 24px;
+}
+.best-canto:hover .best-visto {
+  opacity: 1;
+  filter: grayscale(0.5) brightness(0.8);
+}
+.best-canto input:checked + .best-visto {
+  opacity: 1;
+  filter: none;
+}
+.best-canto input:focus-visible + .best-visto {
+  outline: 2px solid var(--accent);
 }
 .best-ponto {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
+  position: absolute;
+  top: 6px;
+  width: 7px;
+  height: 7px;
+  border: 1px solid #000;
   border-radius: 50%;
+  pointer-events: none;
+}
+.best-canto.core .best-ponto {
+  left: 9px;
+}
+.best-canto.echo .best-ponto {
+  right: 9px;
 }
 
-.best-pe,
-.best-totais {
+.best-fundo {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 6px;
+}
+.best-paginas {
+  grid-column: 2;
   display: flex;
-  justify-content: space-between;
+  align-items: center;
   gap: 6px;
-  padding: 5px 7px 6px;
-  font-size: 11px;
+  min-height: 24px;
 }
-.best-totais {
-  flex-direction: column;
-  gap: 0;
-  color: var(--texto2);
+.best-paginas > span {
+  min-width: 44px;
+  text-align: center;
 }
-.best-totais > span {
+.best-voltar,
+.best-seta {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid;
+  border-color: var(--claro) var(--escuro) var(--escuro) var(--claro);
+  border-radius: 0;
+  background: center / auto no-repeat, var(--pedra);
+  cursor: pointer;
+}
+.best-voltar {
+  margin-right: 8px;
+  background-image: url('../assets/tibia-ui/button_back.png');
+}
+.best-voltar:disabled {
+  background-image: url('../assets/tibia-ui/button_back_disabled.png');
+}
+.best-seta.esq {
+  background-image: url('../assets/tibia-ui/icon-left-arrow.png'), var(--pedra);
+}
+.best-seta.esq:disabled {
+  background-image: url('../assets/tibia-ui/icon-left-arrow-disabled.png'), var(--pedra);
+}
+.best-seta.dir {
+  background-image: url('../assets/tibia-ui/icon-right-arrow.png'), var(--pedra);
+}
+.best-seta.dir:disabled {
+  background-image: url('../assets/tibia-ui/icon-right-arrow-disabled.png'), var(--pedra);
+}
+.best-seta {
+  background-repeat: no-repeat, repeat;
+}
+.best-voltar:disabled,
+.best-seta:disabled {
+  cursor: default;
+}
+.best-procura {
+  justify-self: end;
   display: flex;
-  justify-content: space-between;
+  gap: 4px;
+  width: 100%;
+  max-width: 230px;
 }
-.best-totais b {
+.best-fundo input {
+  box-sizing: border-box;
+  flex: 1;
+  min-width: 0;
+  height: 24px;
+  padding: 1px 5px;
+  font: inherit;
   color: var(--texto);
+  background: #363636;
+  border: 1px solid;
+  border-color: #161616 var(--claro) var(--claro) #161616;
+  border-radius: 0;
+}
+.best-fundo input::placeholder {
+  color: #9a9a9a;
+}
+.best-rodape {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin: 0 -4px;
+  padding: 6px 10px 0;
+  border-top: 1px solid #000;
+  box-shadow: inset 0 1px 0 #5c5c5c;
+}
+.best-caixa {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 5px;
+  min-width: 96px;
+  height: 20px;
+  padding: 0 0 0 6px;
+  background: #363636;
+  border: 1px solid;
+  border-color: #161616 var(--claro) var(--claro) #161616;
   font-variant-numeric: tabular-nums;
 }
-.best-estrelas {
-  color: #f1c84b;
-}
-.best-raridade {
-  color: #9fc3e8;
-}
-.best-estrelas i,
-.best-raridade i {
-  color: #5e5e5e;
-  font-style: normal;
+.best-gravacao {
+  flex: 1 1 140px;
+  min-width: 0;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .best-sr {
   position: absolute;
@@ -311,6 +438,24 @@
   height: 1px;
   overflow: hidden;
   clip-path: inset(50%);
+}
+.best-botao {
+  color: var(--texto);
+  min-height: 24px;
+  padding: 2px 10px;
+  background: var(--pedra);
+  border: 1px solid;
+  border-color: var(--claro) var(--escuro) var(--escuro) var(--claro);
+  border-radius: 0;
+  cursor: pointer;
+}
+.best-botao:disabled {
+  color: #7d7d7d;
+  cursor: default;
+}
+.best-rodape .best-botao {
+  min-height: 22px;
+  margin-left: 4px;
 }
 
 .best-grupo {
@@ -389,25 +534,55 @@
   margin: 0;
 }
 
-@media (max-width: 480px) {
-  .best-grelha {
-    grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
-    gap: 6px;
-    padding: 6px;
+@media (max-width: 560px) {
+  .best-janela {
+    padding-inline: 0;
   }
-  /* Três por linha: o nome cabe em duas linhas em vez de ficar cortado. */
+  .best-barra,
+  .best-rodape {
+    margin-inline: 0;
+  }
+  .best-abas,
+  .best-poco,
+  .best-fundo {
+    margin-inline: 3px;
+  }
+  /* Três por linha; o nome cabe em duas linhas em vez de ficar cortado. */
+  .best-grelha {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 134px;
+    gap: 4px;
+    padding: 4px;
+  }
+  .best-quadro {
+    background: linear-gradient(rgb(0 0 0 / 22%) 30px, #292929 30px, #292929 31px, transparent 31px), var(--pedra);
+  }
   .best-quadro h3 {
     display: grid;
     place-items: center;
-    min-height: 40px;
-    padding: 4px;
-    font-size: 11px;
+    height: 30px;
+    padding: 0 2px;
+    line-height: 13px;
     white-space: normal;
     overflow-wrap: anywhere;
   }
-  .best-pe {
-    flex-direction: column;
-    align-items: center;
-    gap: 0;
+  .best-fundo {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+  .best-paginas {
+    grid-column: 1;
+  }
+  .best-voltar,
+  .best-seta {
+    width: 40px;
+    height: 36px;
+  }
+  .best-procura {
+    max-width: none;
+  }
+  .best-fundo input {
+    height: 36px;
+    font-size: 16px;
   }
 }

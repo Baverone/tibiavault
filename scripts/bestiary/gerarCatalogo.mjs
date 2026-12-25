@@ -7,7 +7,9 @@
 //   * mathiasbynens/tibia-json — um retrato da TibiaWiki (criaturas e Soul Cores);
 //   * api.tibiadata.com — o nome do ficheiro da imagem oficial (static.tibia.com);
 //   * data/bestiary-fontes/looks.json — o outfit das criaturas, do datapack
-//     opentibiabr/canary, para desenhar as que a biblioteca oficial não tem.
+//     opentibiabr/canary, para desenhar as que a biblioteca oficial não tem;
+//   * data/bestiary-fontes/ordem.json — o raceId de cada uma, também do canary: é
+//     por ele que o cliente do Tibia ordena as criaturas dentro da classe.
 //
 // Falha se uma criatura não tiver Soul Core conhecida ou se dois ids chocarem:
 // o id é o que fica gravado com os vistos do André e não pode mudar de dono.
@@ -30,6 +32,7 @@ const [criaturas, cores, tibiadata] = await Promise.all([
   buscar('https://api.tibiadata.com/v4/creatures'),
 ]);
 const looks = JSON.parse(readFileSync(new URL('data/bestiary-fontes/looks.json', raiz), 'utf8'));
+const ordem = JSON.parse(readFileSync(new URL('data/bestiary-fontes/ordem.json', raiz), 'utf8'));
 
 const nomesCores = new Map(cores.map((c) => [junto(c.name.replace(/ soul core$/i, '')), c.name]));
 
@@ -71,6 +74,7 @@ const saida = criaturas.map((c) => {
     core: core ?? '',
     img: imagemOficial(c.name),
     look: looks[id] ?? null,
+    ordem: ordem[id] ?? null,
   };
 });
 if (erros.length > 0) {

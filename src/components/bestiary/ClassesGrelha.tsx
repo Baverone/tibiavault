@@ -1,40 +1,31 @@
-import { useMemo } from 'react';
 import { contar, type Criatura, type Tem } from '../../domain/bestiary/bestiary';
-import { ImagemCriatura } from './ImagemCriatura';
 
-/** O ecrã de entrada do Bestiary: uma classe por quadro, com o que já se tem. */
-export function ClassesGrelha({ catalogo, tem, abrir }: { catalogo: Criatura[]; tem: Tem; abrir: (classe: string) => void }) {
-  const classes = useMemo(() => {
-    const porClasse = new Map<string, Criatura[]>();
-    for (const c of catalogo) porClasse.set(c.classe, [...(porClasse.get(c.classe) ?? []), c]);
-    return [...porClasse].sort(([a], [b]) => a.localeCompare(b, 'en'));
-  }, [catalogo]);
+const PERGAMINHOS = import.meta.glob<string>('../../assets/tibia-ui/classes/*.png', { eager: true, query: '?url', import: 'default' });
+const pergaminho = (classe: string) => PERGAMINHOS[`../../assets/tibia-ui/classes/${classe.toLowerCase().replace(/\s+/g, '_')}.png`];
+
+export interface Classe {
+  nome: string;
+  criaturas: Criatura[];
+}
+
+/** O ecrã de entrada do Bestiary: o pergaminho de cada classe e o que já se tem dela. */
+export function ClassesGrelha({ classes, tem, abrir }: { classes: Classe[]; tem: Tem; abrir: (classe: string) => void }) {
   return (
     <ul className="best-grelha">
-      {classes.map(([nome, criaturas]) => {
+      {classes.map(({ nome, criaturas }) => {
         const n = contar(criaturas, tem);
-        // A cara da classe: a criatura mais valiosa com imagem oficial.
-        const cara = criaturas.filter((c) => c.img).sort((a, b) => b.pontos - a.pontos)[0] ?? criaturas[0];
         return (
           <li key={nome} className="best-quadro">
             <button type="button" onClick={() => abrir(nome)}>
               <h3>{nome}</h3>
               <span className="best-moldura">
-                <ImagemCriatura c={cara} />
+                <img src={pergaminho(nome)} alt="" width={64} height={64} />
               </span>
-              <span className="best-totais">
-                <span>
-                  Soul Cores{' '}
-                  <b>
-                    {n.cores}/{n.coresTotal}
-                  </b>
-                </span>
-                <span>
-                  Echo{' '}
-                  <b>
-                    {n.echo}/{n.echoTotal}
-                  </b>
-                </span>
+              <span className="best-linha">
+                Cores: {n.cores}/{n.coresTotal}
+              </span>
+              <span className="best-linha">
+                Echo: {n.echo}/{n.echoTotal}
               </span>
             </button>
           </li>

@@ -65,9 +65,10 @@ export const PAGE_AJUDA: Partial<Record<PageId, ReactNode>> = {
   bestiary: (
     <>
       <p>
-        <b>Os dois vistos.</b> À esquerda, a Soul Core; à direita, o Echo Warden (a primeira morte dá charm points: 1, 2,
-        5, 10, 15 ou 30, conforme a dificuldade). São do personagem escolhido em cima. O ponto colorido por baixo de um
-        visto quer dizer que o outro personagem já o tem. As criaturas Rare e Very Rare não aparecem nos Echo Raids, por
+        <b>Os dois cantos.</b> Carrega no canto esquerdo da moldura quando já tiveres a Soul Core e no direito quando já
+        tiveres morto o Echo Warden (a primeira morte dá charm points: 1, 2, 5, 10, 15 ou 30, conforme a dificuldade).
+        São do personagem escolhido em cima. O ponto colorido ao lado de um canto quer dizer que o outro personagem já o
+        tem. As criaturas estão pela ordem do jogo; as mais recentes ficam no fim da classe. As criaturas Rare e Very Rare não aparecem nos Echo Raids, por
         isso não têm visto à direita.
       </p>
       <p>

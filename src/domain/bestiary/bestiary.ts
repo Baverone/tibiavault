@@ -21,6 +21,8 @@ export interface Criatura {
   img: string | null;
   /** [tipo, cabeça, corpo, pernas, pés, addons], para as que a biblioteca não tem. */
   look: number[] | null;
+  /** O raceId: a ordem das criaturas no cliente. Falta nas mais recentes. */
+  ordem: number | null;
 }
 
 export type Marca = 'core' | 'echo';
@@ -135,6 +137,19 @@ export function filtrar(criaturas: readonly Criatura[], { classe, procura, filtr
     if (filtro === 'sem-echo') return temEcho(c) && !tem(c, 'echo');
     return true;
   });
+}
+
+/** Como no cliente do Tibia: pelo raceId; as que não o têm vão para o fim, por nome. */
+export const ordemDoJogo = (a: Criatura, b: Criatura): number =>
+  (a.ordem ?? Infinity) === (b.ordem ?? Infinity) ? a.nome.localeCompare(b.nome, 'en') : (a.ordem ?? Infinity) - (b.ordem ?? Infinity);
+
+/** Os quadros de uma página da janela: 5 por 3, como no jogo. */
+export const POR_PAGINA = 15;
+
+export function pagina<T>(itens: readonly T[], pedida: number): { itens: T[]; n: number; total: number } {
+  const total = Math.max(1, Math.ceil(itens.length / POR_PAGINA));
+  const n = Math.min(Math.max(1, pedida), total);
+  return { itens: itens.slice((n - 1) * POR_PAGINA, n * POR_PAGINA), n, total };
 }
 
 export interface Compras {

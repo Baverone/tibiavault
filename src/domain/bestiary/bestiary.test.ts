@@ -12,6 +12,8 @@ import {
   filtrar,
   limparEstado,
   listaCompras,
+  ordemDoJogo,
+  pagina,
   pontosEcho,
   temEcho,
   type Criatura,
@@ -93,4 +95,19 @@ test('os filtros', () => {
   assert.ok(!ids({ filtro: 'sem-echo' }).includes('dragon'));
   assert.ok(!ids({ filtro: 'sem-echo' }).includes('acolyte-of-darkness'));
   assert.ok(ids({ classe: 'Dragon', nivel: 'Medium' }).every((id) => de(id).classe === 'Dragon' && de(id).nivel === 'Medium'));
+});
+
+// A primeira página dos Mammal numa captura do cliente (25/12/2026).
+test('as criaturas de uma classe saem pela ordem do cliente do Tibia', () => {
+  const mammal = catalogo.filter((c) => c.classe === 'Mammal').sort(ordemDoJogo);
+  const vistos: [number, string][] = [[0, 'War Wolf'], [3, 'Bear'], [4, 'Rat'], [5, 'Wolf'], [6, 'Deer'], [7, 'Dog'], [11, 'Cave Rat'], [13, 'Rabbit']];
+  for (const [i, nome] of vistos) assert.equal(mammal[i].nome, nome);
+  assert.equal(mammal.at(-1)?.ordem, null);
+});
+
+test('pagina corta de 15 em 15 e não sai dos limites', () => {
+  const itens = Array.from({ length: 31 }, (_, i) => i);
+  assert.deepEqual(pagina(itens, 3), { itens: [30], n: 3, total: 3 });
+  assert.equal(pagina(itens, 9).n, 3);
+  assert.deepEqual(pagina([], 1), { itens: [], n: 1, total: 1 });
 });

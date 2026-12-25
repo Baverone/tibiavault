@@ -99,6 +99,10 @@ Página «Bestiary» (`#bestiary`), ao jeito do Cyclopedia do jogo. Pedido do An
 esquerda (Soul Core) e outro à direita (Echo Warden), para cada personagem, e a lista das Soul Cores a comprar para o
 Monk — primeiro as que o Paladin também não tem.
 
+- **Igual ao cliente** (pedido do André, 25/12): 5 × 3 quadros por página, pergaminhos das classes, triângulos nos cantos
+  da moldura, criaturas pela ordem do jogo (`ordem` = raceId, em `data/bestiary-fontes/ordem.json`; as mais recentes não
+  o têm e ficam no fim). As peças estão em `src/assets/tibia-ui` (origem no `ORIGEM.md` de lá). O que o jogo não tem
+  (personagem, filtros, chave) fica fora da janela.
 - **O catálogo** (fixo): `src/data/bestiary/catalogo.json`, gerado por `node scripts/bestiary/gerarCatalogo.mjs` a
   partir da `mathiasbynens/tibia-json` (retrato da TibiaWiki) e da TibiaData (imagens). Correr outra vez quando um
   update trouxer criaturas. `data/bestiary-fontes/looks.json` são os outfits (do opentibiabr/canary) para as criaturas
