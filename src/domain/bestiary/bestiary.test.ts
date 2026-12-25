@@ -103,6 +103,13 @@ test('as criaturas de uma classe saem pela ordem do cliente do Tibia', () => {
   const vistos: [number, string][] = [[0, 'War Wolf'], [3, 'Bear'], [4, 'Rat'], [5, 'Wolf'], [6, 'Deer'], [7, 'Dog'], [11, 'Cave Rat'], [13, 'Rabbit']];
   for (const [i, nome] of vistos) assert.equal(mammal[i].nome, nome);
   assert.equal(mammal.at(-1)?.ordem, null);
+  // A quinta página, e o total de cada classe no jogo.
+  assert.deepEqual(mammal.slice(60, 65).map((c) => c.nome), ['Roast Pork', 'Cow', 'White Lion', 'Exotic Bat', 'Parder']);
+  assert.equal(mammal.length, 78);
+  assert.equal(catalogo.filter((c) => c.classe === 'Reptile').length, 39);
+  const undead = catalogo.filter((c) => c.classe === 'Undead').sort(ordemDoJogo).map((c) => c.nome);
+  assert.deepEqual(undead.slice(18, 21), ['Braindeath', 'Undead Jester', 'Skeleton Warrior']);
+  assert.deepEqual(undead.slice(81, 84), ['Dworc Shadowstalker', 'Orclops Bloodbreaker', 'Gloom Maw']);
 });
 
 test('pagina corta de 15 em 15 e não sai dos limites', () => {

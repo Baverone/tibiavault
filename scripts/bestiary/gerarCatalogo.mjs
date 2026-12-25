@@ -8,8 +8,9 @@
 //   * api.tibiadata.com — o nome do ficheiro da imagem oficial (static.tibia.com);
 //   * data/bestiary-fontes/looks.json — o outfit das criaturas, do datapack
 //     opentibiabr/canary, para desenhar as que a biblioteca oficial não tem;
-//   * data/bestiary-fontes/ordem.json — o raceId de cada uma, também do canary: é
-//     por ele que o cliente do Tibia ordena as criaturas dentro da classe.
+//   * data/bestiary-fontes/ordem.json — o raceId de cada uma, do canary e, nas mais
+//     recentes, do campo race_id da TibiaWiki: é por ele que o cliente do Tibia ordena
+//     as criaturas dentro da classe.
 //
 // Falha se uma criatura não tiver Soul Core conhecida ou se dois ids chocarem:
 // o id é o que fica gravado com os vistos do André e não pode mudar de dono.
@@ -33,6 +34,19 @@ const [criaturas, cores, tibiadata] = await Promise.all([
 ]);
 const looks = JSON.parse(readFileSync(new URL('data/bestiary-fontes/looks.json', raiz), 'utf8'));
 const ordem = JSON.parse(readFileSync(new URL('data/bestiary-fontes/ordem.json', raiz), 'utf8'));
+
+// O que se vê nas capturas do Bestiary do André (25/12/2026) e as fontes não dizem.
+// A Gore Horn está nos Reptile (o jogo conta 78 Mammal e 39 Reptile). As posições são
+// o raceId da criatura anterior mais uma fração: servem só para ordenar.
+const CLASSE_DO_JOGO = { 'gore-horn': 'Reptile' };
+const POSICAO_VISTA = {
+  'undead-jester': 321.5,
+  'crypt-warrior': 1962.5,
+  'raubritter-skirmisher': 2109.1,
+  'raubritter-marksman': 2109.2,
+  'raubritter-chastener': 2109.3,
+  stag: 2418.5,
+};
 
 const nomesCores = new Map(cores.map((c) => [junto(c.name.replace(/ soul core$/i, '')), c.name]));
 
@@ -67,14 +81,14 @@ const saida = criaturas.map((c) => {
   return {
     id,
     nome: c.name,
-    classe: c.bestiaryClass,
+    classe: CLASSE_DO_JOGO[id] ?? c.bestiaryClass,
     nivel: c.bestiaryLevel,
     ocorrencia: c.occurrence,
     pontos: c.charmPoints,
     core: core ?? '',
     img: imagemOficial(c.name),
     look: looks[id] ?? null,
-    ordem: ordem[id] ?? null,
+    ordem: ordem[id] ?? POSICAO_VISTA[id] ?? null,
   };
 });
 if (erros.length > 0) {

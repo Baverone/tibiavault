@@ -21,7 +21,7 @@ export interface Criatura {
   img: string | null;
   /** [tipo, cabeça, corpo, pernas, pés, addons], para as que a biblioteca não tem. */
   look: number[] | null;
-  /** O raceId: a ordem das criaturas no cliente. Falta nas mais recentes. */
+  /** A ordem das criaturas no cliente: o raceId, ou a posição vista numa captura. Falta em algumas recentes. */
   ordem: number | null;
 }
 
