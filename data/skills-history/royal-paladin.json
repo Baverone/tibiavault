@@ -54,5 +54,23 @@
         "percentMissing": 47.12
       }
     }
+  },
+  {
+    "timestamp": 1798366005903,
+    "loyaltyBonusPercent": 50,
+    "skills": {
+      "magic": {
+        "level": 41,
+        "percentMissing": 76.96
+      },
+      "distance": {
+        "level": 138,
+        "percentMissing": 47.12
+      }
+    },
+    "targets": {
+      "magic": 42,
+      "distance": 140
+    }
   }
 ]
