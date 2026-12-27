@@ -82,5 +82,19 @@
         "percentMissing": 40.87
       }
     }
+  },
+  {
+    "timestamp": 1798362513705,
+    "loyaltyBonusPercent": 50,
+    "skills": {
+      "magic": {
+        "level": 51,
+        "percentMissing": 63.74
+      },
+      "fist": {
+        "level": 122,
+        "percentMissing": 40
+      }
+    }
   }
 ]
