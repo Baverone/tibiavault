@@ -1346,17 +1346,29 @@
   {
     "date": "2026-12-25",
     "level": 1213,
-    "experience": 29621529218,
-    "scrapedAt": "2026-12-26T10:05:03.882Z",
-    "source": "highscores",
-    "snapshotAt": "2026-12-26T09:43:03.000Z"
+    "experience": 29621339945,
+    "scrapedAt": "2026-12-27T10:31:09.407Z",
+    "source": "guildstats",
+    "substituiu": {
+      "level": 1213,
+      "experience": 29621529218,
+      "source": "highscores",
+      "scrapedAt": "2026-12-26T10:05:03.882Z",
+      "snapshotAt": "2026-12-26T09:43:03.000Z"
+    }
   },
   {
     "date": "2026-12-26",
-    "level": 1215,
-    "experience": 29773370794,
-    "scrapedAt": "2026-12-27T10:05:15.563Z",
-    "source": "highscores",
-    "snapshotAt": "2026-12-27T09:42:58.000Z"
+    "level": 1213,
+    "experience": 29621529218,
+    "scrapedAt": "2026-12-27T10:31:09.407Z",
+    "source": "guildstats",
+    "substituiu": {
+      "level": 1215,
+      "experience": 29773370794,
+      "source": "highscores",
+      "scrapedAt": "2026-12-27T10:05:15.563Z",
+      "snapshotAt": "2026-12-27T09:42:58.000Z"
+    }
   }
 ]
