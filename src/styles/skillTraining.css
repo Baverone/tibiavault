@@ -20,6 +20,12 @@
   letter-spacing: 0.11em;
 }
 
+.skill-training-target__label--next {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
 .skill-training-target__value {
   font-family: var(--font-hd);
   font-size: 17px;
@@ -62,4 +68,8 @@
 .charges-left__out {
   margin: 8px 0 0;
   font-variant-numeric: tabular-nums;
+}
+
+.charges-left__out .vazio {
+  display: block;
 }

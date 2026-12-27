@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import {
   calculateSkillTraining,
   LASTING_EXERCISE_CHARGES,
@@ -9,11 +10,12 @@ import {
   type TrainableSkill,
   type Vocation,
 } from '../../domain/skillTraining';
+import { dropSavedTarget, savedTarget } from '../../domain/skillGoal';
 import { parseNonNegativeInteger, parsePercentMissing } from '../../domain/validation';
 import type { PlayerMeta } from '../../constants/players';
 import { useCharacterVocation } from '../../hooks/useCharacterVocation';
 import { useSkillTrainingConfig } from '../../hooks/useSkillTrainingConfig';
-import type { SkillEntryInput } from '../../storage/skillTrainingStorage';
+import type { SkillEntryInput, SkillTrainingConfig } from '../../storage/skillTrainingStorage';
 import { Icon } from '../shell/icons';
 import { SkillTrainingRow } from './SkillTrainingRow';
 import { SaveReadingBar } from './SaveReadingBar';
@@ -69,6 +71,34 @@ export function SkillTrainingCalculator({ player, history }: SkillTrainingCalcul
   }
 
   const skills = vocation ? activeSkills(vocation, config.knightWeapons) : [];
+
+  // O objetivo grava-se com a leitura (27/12/2026): num aparelho onde ainda não
+  // foi escrito, aparece o da última. Um campo apagado de propósito ('') fica vazio.
+  const entries: SkillTrainingConfig['skills'] = { ...config.skills };
+  for (const skill of skills) {
+    const entry = config.skills[skill] ?? EMPTY_ENTRY;
+    const saved = savedTarget(history.readings, skill);
+    entries[skill] = entry.target !== undefined || saved == null ? entry : { ...entry, target: String(saved) };
+  }
+
+  // Depois de gravado, o objetivo deixa de estar no rascunho deste aparelho:
+  // passa a seguir o da última leitura, venha ela de onde vier.
+  const { readings, loading: loadingReadings } = history;
+  useEffect(() => {
+    if (loadingReadings) return;
+    updateConfig((current) => {
+      let changed = false;
+      const next = { ...current.skills };
+      for (const [skill, entry] of Object.entries(current.skills) as [TrainableSkill, SkillEntryInput][]) {
+        const clean = dropSavedTarget(entry, savedTarget(readings, skill));
+        if (clean !== entry) {
+          next[skill] = clean;
+          changed = true;
+        }
+      }
+      return changed ? { ...current, skills: next } : current;
+    });
+  }, [readings, loadingReadings, updateConfig]);
 
   // Cheapest skill to gain its next REAL (base) level — the quick win the user
   // should train first. Only skills with valid input count; needs ≥2 to compare.
@@ -212,11 +242,13 @@ export function SkillTrainingCalculator({ player, history }: SkillTrainingCalcul
               key={skill}
               skill={skill}
               vocation={vocation}
-              entry={config.skills[skill] ?? EMPTY_ENTRY}
+              entry={entries[skill] ?? EMPTY_ENTRY}
               specialDummy={config.specialDummy}
               loyaltyBonusPercent={config.loyaltyBonusPercent}
               targetMode={config.targetMode}
-              onChange={(entry) => setSkillEntry(skill, entry)}
+              readings={history.readings}
+              events={history.events}
+              onChange={(entry) => setSkillEntry(skill, dropSavedTarget(entry, savedTarget(history.readings, skill)))}
               accentColor={accentColor}
             />
           ))}
@@ -225,7 +257,7 @@ export function SkillTrainingCalculator({ player, history }: SkillTrainingCalcul
 
       <ChargesTimeLeft accentColor={accentColor} />
 
-      {vocation && skills.length > 0 && <SaveReadingBar config={config} skills={skills} history={history} />}
+      {vocation && skills.length > 0 && <SaveReadingBar config={{ ...config, skills: entries }} skills={skills} history={history} />}
 
       {cheapestBase.length >= 2 && (
         <p className="skill-training-cheapest">

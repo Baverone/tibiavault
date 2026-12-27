@@ -232,6 +232,36 @@ export function chargesTimeLeft(charges: number): ChargesTime {
   };
 }
 
+/** Pontos REAIS (sem Loyalty) de um skill como o jogo o mostra; `percentDone` é o que já está feito. */
+export function realPoints(
+  skill: TrainableSkill,
+  vocation: Vocation,
+  displayedLevel: number,
+  percentDone: number,
+  loyaltyBonusPercent: number
+): number {
+  const displayed =
+    totalPointsAtLevel(skill, vocation, displayedLevel) +
+    (percentDone / 100) * pointsForNextLevel(skill, vocation, displayedLevel);
+  return displayed / (1 + loyaltyBonusPercent / 100);
+}
+
+/** Pontos que uma Lasting Exercise inteira dá, sem evento. */
+export function pointsPerLasting(skill: TrainableSkill, useSpecialDummy: boolean): number {
+  return LASTING_EXERCISE_CHARGES * SKILL_CONFIG[skill].pointsPerCharge * (useSpecialDummy ? SPECIAL_DUMMY_EFFICIENCY : 1);
+}
+
+/** O nível que o jogo mostra quando o skill real chega a `baseLevel`. */
+export function displayedLevelAtBase(
+  skill: TrainableSkill,
+  vocation: Vocation,
+  baseLevel: number,
+  loyaltyBonusPercent: number
+): number {
+  const points = totalPointsAtLevel(skill, vocation, baseLevel) * (1 + loyaltyBonusPercent / 100);
+  return levelPercentFromPoints(skill, vocation, points).level;
+}
+
 export interface SkillTargetResult {
   /** Nível-alvo, em nível BASE (skill real, sem a inflação da Loyalty). */
   targetLevel: number;

@@ -3,6 +3,7 @@ import {
   calculateSkillFromWands,
   calculateSkillTraining,
   calculateTrainingToTarget,
+  displayedLevelAtBase,
   LASTING_EXERCISE_CHARGES,
   MAX_SKILL_LEVEL,
   minSkillLevel,
@@ -12,6 +13,8 @@ import {
 } from '../../domain/skillTraining';
 import { parseNonNegativeInteger, parsePercentMissing } from '../../domain/validation';
 import type { SkillEntryInput, TargetMode } from '../../storage/skillTrainingStorage';
+import type { SkillEvent, SkillReading } from '../../domain/skillsHistory';
+import { GoalForecast } from './GoalForecast';
 import '../../styles/skillTraining.css';
 
 interface SkillTrainingRowProps {
@@ -21,6 +24,9 @@ interface SkillTrainingRowProps {
   specialDummy: boolean;
   loyaltyBonusPercent: number;
   targetMode: TargetMode;
+  /** O histórico gravado, para prever quando se chega ao objetivo (27/12/2026). */
+  readings: SkillReading[];
+  events: SkillEvent[];
   onChange: (entry: SkillEntryInput) => void;
   accentColor: string;
 }
@@ -40,6 +46,8 @@ export function SkillTrainingRow({
   specialDummy,
   loyaltyBonusPercent,
   targetMode,
+  readings,
+  events,
   onChange,
   accentColor,
 }: SkillTrainingRowProps) {
@@ -208,6 +216,8 @@ export function SkillTrainingRow({
         <div className="skill-training-target">
           <span className="skill-training-target__label">
             Do nível base {toTarget.baseLevel} até ao {toTarget.targetLevel}
+            {hasLoyalty &&
+              ` (no jogo vais ver ${displayedLevelAtBase(skill, vocation, toTarget.targetLevel, loyaltyBonusPercent)})`}
           </span>
           <span className="skill-training-target__value" style={{ color: accentColor }}>
             {lastingFormatter.format(toTarget.lastingNormal)} Lasting Exercise
@@ -217,6 +227,17 @@ export function SkillTrainingRow({
             {pointsFormatter.format(Math.ceil(toTarget.pointsRemaining))}{' '}
             {skill === 'magic' ? 'de mana' : 'hits'} · {lastingFormatter.format(toTarget.chargesNormal)} cargas
           </span>
+          <GoalForecast
+            skill={skill}
+            vocation={vocation}
+            level={displayedLevel}
+            percentMissing={displayedMissing}
+            pointsRemaining={toTarget.pointsRemaining}
+            specialDummy={specialDummy}
+            readings={readings}
+            events={events}
+            accentColor={accentColor}
+          />
         </div>
       )}
 

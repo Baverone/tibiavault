@@ -33,6 +33,11 @@ const personagem: ReactNode = (
       <b>Varinhas de treino.</b> A conta é feita sobre o nível BASE, sem Loyalty: a Loyalty infla o número que aparece
       no jogo, não acelera o treino real. Se tiveres Loyalty, a tabela mostra as duas leituras.
     </p>
+    <p>
+      <b>Nível objetivo.</b> Escreve o nível base que queres e vês as varinhas que faltam e a data em que lá chegas, pela
+      média das leituras dos últimos dois meses. A segunda data não conta com eventos, que sobem muito mais depressa. O
+      objetivo guarda-se quando carregas em «Gravar leitura».
+    </p>
   </>
 );
 
