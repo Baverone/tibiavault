@@ -1382,9 +1382,15 @@
   {
     "date": "2026-12-28",
     "level": 1218,
-    "experience": 29991065476,
-    "scrapedAt": "2026-12-29T10:05:32.412Z",
-    "source": "highscores",
-    "snapshotAt": "2026-12-29T09:40:30.000Z"
+    "experience": 29991032521,
+    "scrapedAt": "2026-12-29T10:30:52.924Z",
+    "source": "guildstats",
+    "substituiu": {
+      "level": 1218,
+      "experience": 29991065476,
+      "source": "highscores",
+      "scrapedAt": "2026-12-29T10:05:32.412Z",
+      "snapshotAt": "2026-12-29T09:40:30.000Z"
+    }
   }
 ]
