@@ -1,5 +1,11 @@
 {
   "desde": "2026-11-22",
-  "ultimaLeitura": "2026-12-27",
-  "mortes": []
+  "ultimaLeitura": "2026-12-30",
+  "mortes": [
+    {
+      "time": "2026-12-30T09:36:00Z",
+      "level": 1219,
+      "reason": "Died at Level 1219 by gorerilla."
+    }
+  ]
 }
